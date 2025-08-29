@@ -8,21 +8,57 @@
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <style>
         .rotating-badge {
-            animation: fadeInOut 3s infinite;
+            animation: rotateIn 3s infinite;
         }
-        @keyframes fadeInOut {
-            0%, 100% { opacity: 0; transform: scale(0.95); }
-            50% { opacity: 1; transform: scale(1); }
+        @keyframes rotateIn {
+            0%, 100% { opacity: 0; transform: scale(0.95) rotate(-5deg); }
+            50% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 50;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
         }
     </style>
 </head>
-<body class="min-h-screen bg-white">
-    <!-- Navigation -->
-    <nav class="border-b bg-white sticky top-0 z-40 shadow-sm">
+<body class="min-h-screen bg-white smooth-scroll">
+    <!-- Enhanced Professional Navigation -->
+    <nav class="border-b bg-white sticky top-0 z-40 shadow-sm backdrop-blur-sm bg-white/95">
         <div class="max-w-6xl mx-auto px-6 py-4">
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-4">
-                    <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+                    <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg hover:bg-blue-700 transition-colors duration-300">
                         <i data-lucide="stethoscope" class="h-6 w-6 text-white"></i>
                     </div>
                     <div>
@@ -30,204 +66,655 @@
                         <p class="text-sm text-slate-600">Junior Doctor & Healthcare Innovation Enthusiast</p>
                     </div>
                 </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="flex items-center space-x-2 text-slate-600 hover:text-blue-600 transition-colors duration-300 font-medium">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="#about" class="flex items-center space-x-2 text-slate-600 hover:text-blue-600 transition-colors duration-300 font-medium">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span>Summary</span>
+                    </a>
+                    <a href="#experience" class="flex items-center space-x-2 text-slate-600 hover:text-blue-600 transition-colors duration-300 font-medium">
+                        <i data-lucide="briefcase" class="w-4 h-4"></i>
+                        <span>Experience</span>
+                    </a>
+                    <a href="#education" class="flex items-center space-x-2 text-slate-600 hover:text-blue-600 transition-colors duration-300 font-medium">
+                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                        <span>Education</span>
+                    </a>
+                    <a href="#research" class="flex items-center space-x-2 text-slate-600 hover:text-blue-600 transition-colors duration-300 font-medium">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>Publications</span>
+                    </a>
+                    <a href="#contact" class="flex items-center space-x-2 text-slate-600 hover:text-blue-600 transition-colors duration-300 font-medium">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Contact</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 hover:bg-slate-100 rounded-lg transition-colors duration-300">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="lg:hidden mobile-menu fixed inset-y-0 left-0 w-64 bg-white shadow-xl z-50">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-8">
+                        <span class="font-bold text-lg">Menu</span>
+                        <button id="mobile-menu-close" class="p-2 hover:bg-slate-100 rounded-lg">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-4">
+                        <a href="#home" class="flex items-center space-x-3 text-slate-600 hover:text-blue-600 transition-colors duration-300 py-2 px-2 rounded-lg hover:bg-blue-50 mobile-menu-link">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                            <span>Home</span>
+                        </a>
+                        <a href="#about" class="flex items-center space-x-3 text-slate-600 hover:text-blue-600 transition-colors duration-300 py-2 px-2 rounded-lg hover:bg-blue-50 mobile-menu-link">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span>Summary</span>
+                        </a>
+                        <a href="#experience" class="flex items-center space-x-3 text-slate-600 hover:text-blue-600 transition-colors duration-300 py-2 px-2 rounded-lg hover:bg-blue-50 mobile-menu-link">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i>
+                            <span>Experience</span>
+                        </a>
+                        <a href="#education" class="flex items-center space-x-3 text-slate-600 hover:text-blue-600 transition-colors duration-300 py-2 px-2 rounded-lg hover:bg-blue-50 mobile-menu-link">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            <span>Education</span>
+                        </a>
+                        <a href="#research" class="flex items-center space-x-3 text-slate-600 hover:text-blue-600 transition-colors duration-300 py-2 px-2 rounded-lg hover:bg-blue-50 mobile-menu-link">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            <span>Publications</span>
+                        </a>
+                        <a href="#contact" class="flex items-center space-x-3 text-slate-600 hover:text-blue-600 transition-colors duration-300 py-2 px-2 rounded-lg hover:bg-blue-50 mobile-menu-link">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Contact</span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="py-20 px-6 bg-slate-50">
-        <div class="max-w-6xl mx-auto text-center space-y-8">
-            <!-- Professional Profile Photo -->
-            <div class="w-40 h-40 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-white">
-                <img src="https://dr-ashwin-hg.lindy.site/profile-photo.jpg" alt="Dr. Ashwin HG" class="w-full h-full object-cover">
+    <!-- Enhanced Hero Section -->
+    <section id="home" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center space-y-8">
+                <!-- Professional Profile Photo -->
+                <div class="w-40 h-40 mx-auto rounded-full overflow-hidden shadow-xl ring-4 ring-white hover:shadow-2xl transition-shadow duration-300">
+                    <img src="https://dr-ashwin-hg.lindy.site/profile-photo.jpg" alt="Dr. Ashwin HG - Professional Photo" class="w-full h-full object-cover">
+                </div>
+                
+                <div class="space-y-6">
+                    <h1 class="text-5xl md:text-6xl font-bold text-slate-900 leading-tight">
+                        Dr. Ashwin HG
+                    </h1>
+                    <p class="text-2xl md:text-3xl gradient-text font-semibold">
+                        Junior Doctor & Healthcare Innovation Enthusiast
+                    </p>
+                    <p class="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                        Bridging clinical excellence with cutting-edge AI technology to transform healthcare delivery. 
+                        Passionate about leveraging automation and artificial intelligence to improve patient outcomes 
+                        and streamline healthcare operations.
+                    </p>
+                </div>
+                
+                <!-- Enhanced Dynamic Rotating Badges -->
+                <div class="flex justify-center pt-4">
+                    <div class="relative h-12 w-64">
+                        <div id="badge-1" class="absolute inset-0 px-4 py-2 text-sm font-semibold transition-all duration-500 shadow-lg bg-blue-600 text-white rounded-full flex items-center justify-center rotating-badge">
+                            <i data-lucide="brain" class="w-4 h-4 mr-2"></i>
+                            AI in Healthcare
+                        </div>
+                        <div id="badge-2" class="absolute inset-0 px-4 py-2 text-sm font-semibold transition-all duration-500 shadow-lg bg-green-600 text-white rounded-full flex items-center justify-center opacity-0 scale-95">
+                            <i data-lucide="stethoscope" class="w-4 h-4 mr-2"></i>
+                            Clinical Medicine
+                        </div>
+                        <div id="badge-3" class="absolute inset-0 px-4 py-2 text-sm font-semibold transition-all duration-500 shadow-lg bg-purple-600 text-white rounded-full flex items-center justify-center opacity-0 scale-95">
+                            <i data-lucide="file-text" class="w-4 h-4 mr-2"></i>
+                            Healthcare Automation
+                        </div>
+                        <div id="badge-4" class="absolute inset-0 px-4 py-2 text-sm font-semibold transition-all duration-500 shadow-lg bg-orange-600 text-white rounded-full flex items-center justify-center opacity-0 scale-95">
+                            <i data-lucide="sparkles" class="w-4 h-4 mr-2"></i>
+                            Innovation Enthusiast
+                        </div>
+                        <div id="badge-5" class="absolute inset-0 px-4 py-2 text-sm font-semibold transition-all duration-500 shadow-lg bg-pink-600 text-white rounded-full flex items-center justify-center opacity-0 scale-95">
+                            <i data-lucide="trending-up" class="w-4 h-4 mr-2"></i>
+                            Research Excellence
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center pt-6">
+                    <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center">
+                        <i data-lucide="zap" class="w-4 h-4 mr-2"></i>
+                        Contact me to discuss healthtech collaborations
+                    </a>
+                    <a href="#research" class="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold px-8 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center">
+                        <i data-lucide="target" class="w-4 h-4 mr-2"></i>
+                        View My Research
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Summary -->
+    <section id="about" class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                    Professional Summary
+                </h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
             </div>
             
-            <div class="space-y-6">
-                <h1 class="text-5xl md:text-6xl font-bold text-slate-900">Dr. Ashwin HG</h1>
-                <p class="text-2xl md:text-3xl text-blue-600 font-semibold">Junior Doctor & Healthcare Innovation Enthusiast</p>
-                <p class="text-lg text-slate-600 max-w-3xl mx-auto">
-                    Bridging clinical excellence with cutting-edge AI technology to transform healthcare delivery. 
-                    Passionate about leveraging automation and artificial intelligence to improve patient outcomes.
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-white rounded-lg shadow-lg p-8 hover-lift border-0">
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-6">Key Expertise</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                            <span class="text-slate-700 leading-relaxed">Comprehensive patient care and clinical coordination</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                            <span class="text-slate-700 leading-relaxed">Healthcare process automation using n8n (no-code automation platform)</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                            <span class="text-slate-700 leading-relaxed">AI-driven healthcare solutions and research</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                            <span class="text-slate-700 leading-relaxed">Interdisciplinary team collaboration and leadership</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-8 hover-lift border-0">
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-6">Career Objective</h3>
+                    <p class="text-lg text-slate-700 leading-relaxed mb-6">
+                        Seeking to leverage my unique combination of clinical expertise and technical innovation 
+                        to drive meaningful improvements in healthcare delivery and patient outcomes.
+                    </p>
+                    <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-600">
+                        <p class="text-blue-800 font-medium italic">
+                            "Passionate about transforming healthcare through the strategic integration of 
+                            artificial intelligence and automation technologies."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Work Experience -->
+    <section id="experience" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                    Work Experience
+                </h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="space-y-8">
+                <!-- Current Position -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover-lift border-0">
+                    <div class="bg-blue-50 p-6">
+                        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900 mb-2">Junior Doctor</h3>
+                                <p class="text-lg font-semibold text-blue-700">
+                                    SREE SAIPRASAD Multi Speciality Hospital • Bengaluru, India
+                                </p>
+                            </div>
+                            <span class="w-fit mt-3 lg:mt-0 bg-green-600 text-white px-4 py-2 rounded-full font-medium">
+                                August 2024 - Present
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-4">Key Achievements & Responsibilities:</h4>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <ul class="space-y-3">
+                                <li class="flex items-start space-x-3">
+                                    <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                                    <span class="text-slate-700">Conducted comprehensive patient evaluations and delivered quality medical care under physician supervision</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                                    <span class="text-slate-700">Collaborated with nursing staff and interdisciplinary teams to ensure coordinated patient care</span>
+                                </li>
+                            </ul>
+                            <ul class="space-y-3">
+                                <li class="flex items-start space-x-3">
+                                    <div class="w-2 h-2 bg-green-600 rounded-full mt-2 flex-shrink-0"></div>
+                                    <span class="text-slate-700"><strong>Innovation:</strong> Developed automated workflows using n8n to generate standardized discharge summaries, improving process efficiency by 40%</span>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <div class="w-2 h-2 bg-green-600 rounded-full mt-2 flex-shrink-0"></div>
+                                    <span class="text-slate-700"><strong>Technology:</strong> Created EMR-style data storage solution enhancing discharge information accessibility</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Previous Position -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover-lift border-0">
+                    <div class="bg-slate-50 p-6">
+                        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900 mb-2">Medical Assistant (Intern)</h3>
+                                <p class="text-lg font-semibold text-slate-700">
+                                    The First Affiliated Hospital of Jinzhou Medical University
+                                </p>
+                            </div>
+                            <span class="w-fit mt-3 lg:mt-0 border-2 border-slate-300 text-slate-700 px-4 py-2 rounded-full font-medium">
+                                2023 - 2024
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-lg font-semibold text-slate-900 mb-4">Training & Experience:</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                                <span class="text-slate-700">Completed 12 months of intensive clinical training across all hospital departments</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                                <span class="text-slate-700">Gained hands-on experience with advanced hospital equipment and medical technologies</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                                <span class="text-slate-700">Developed expertise in multidisciplinary healthcare team collaboration</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Education & Certifications -->
+    <section id="education" class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                    Education & Certifications
+                </h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Formal Education -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-6">Formal Education</h3>
+                    <div class="bg-white rounded-lg shadow-lg p-6 hover-lift border-0">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-900">MBBS</h4>
+                                <p class="text-lg font-medium text-blue-600 mt-1">
+                                    Bachelor of Medicine, Bachelor of Surgery
+                                </p>
+                                <p class="text-slate-600 mt-2">Jinzhou Medical University</p>
+                            </div>
+                            <span class="ml-4 border-2 border-blue-300 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                                2018 - 2024
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Certifications -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-6">Professional Certifications</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover-lift border-0">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <h4 class="text-lg font-bold text-slate-900">AI in Healthcare Specialization</h4>
+                                    <p class="text-blue-600 font-medium mt-1">Stanford University</p>
+                                </div>
+                                <span class="ml-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                    Ongoing
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover-lift border-0">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <h4 class="text-lg font-bold text-slate-900">Generative AI Professional BootCamp</h4>
+                                    <p class="text-blue-600 font-medium mt-1">Vizuara.ai</p>
+                                </div>
+                                <span class="ml-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                    Ongoing
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover-lift border-0">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <h4 class="text-lg font-bold text-slate-900">Computer Vision</h4>
+                                    <p class="text-blue-600 font-medium mt-1">Vizuara.ai</p>
+                                </div>
+                                <span class="ml-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                                    Ongoing
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Research & Publications -->
+    <section id="research" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                    Research & Publications
+                </h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+                <p class="text-lg text-slate-600 mt-6 max-w-3xl mx-auto">
+                    Contributing to the advancement of AI-driven healthcare through peer-reviewed research 
+                    and innovative clinical applications.
                 </p>
             </div>
             
-            <!-- Rotating Badge -->
-            <div class="flex justify-center pt-4">
-                <div class="px-4 py-2 bg-blue-600 text-white rounded-full font-semibold shadow-lg rotating-badge">
-                    <i data-lucide="brain" class="w-4 h-4 inline mr-2"></i>
-                    AI in Healthcare
-                </div>
-            </div>
-            
-            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-6">
-                <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg shadow-lg transition-all duration-300">
-                    Contact Me
-                </a>
-                <a href="#research" class="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold px-8 py-3 rounded-lg shadow-lg transition-all duration-300">
-                    View Research
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="py-20 px-6 bg-white">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold text-slate-900 mb-16 text-center">Work Experience</h2>
-            
-            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
-                <div class="flex justify-between items-start mb-4">
-                    <div>
-                        <h3 class="text-2xl font-bold text-slate-900">Junior Doctor</h3>
-                        <p class="text-lg text-blue-600 font-semibold">SREE SAIPRASAD Multi Speciality Hospital</p>
-                    </div>
-                    <span class="bg-green-600 text-white px-4 py-2 rounded-full">August 2024 - Present</span>
-                </div>
-                <ul class="space-y-2 text-slate-700">
-                    <li>• Comprehensive patient care and clinical coordination</li>
-                    <li>• <strong>Innovation:</strong> Developed n8n automation workflows improving efficiency by 40%</li>
-                    <li>• Created EMR-style data storage solutions</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education" class="py-20 px-6 bg-slate-50">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold text-slate-900 mb-16 text-center">Education & Certifications</h2>
-            
-            <div class="grid lg:grid-cols-2 gap-8">
-                <div class="bg-white rounded-lg shadow-lg p-6">
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">MBBS</h3>
-                    <p class="text-blue-600 font-semibold">Jinzhou Medical University</p>
-                    <span class="text-slate-600">2018 - 2024</span>
-                </div>
-                
-                <div class="space-y-4">
-                    <div class="bg-white rounded-lg shadow-lg p-6">
-                        <h3 class="text-lg font-bold text-slate-900">AI in Healthcare Specialization</h3>
-                        <p class="text-blue-600 font-semibold">Stanford University</p>
-                        <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">Ongoing</span>
-                    </div>
-                    
-                    <div class="bg-white rounded-lg shadow-lg p-6">
-                        <h3 class="text-lg font-bold text-slate-900">Generative AI Professional BootCamp</h3>
-                        <p class="text-blue-600 font-semibold">Vizuara.ai</p>
-                        <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">Ongoing</span>
-                    </div>
-                    
-                    <div class="bg-white rounded-lg shadow-lg p-6">
-                        <h3 class="text-lg font-bold text-slate-900">Computer Vision</h3>
-                        <p class="text-blue-600 font-semibold">Vizuara.ai</p>
-                        <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">Ongoing</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Research -->
-    <section id="research" class="py-20 px-6 bg-white">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold text-slate-900 mb-16 text-center">Research & Publications</h2>
-            
             <div class="space-y-8">
-                <div class="bg-white rounded-lg shadow-lg p-8">
-                    <h3 class="text-xl font-bold text-slate-900 mb-4">
-                        Advancing early breast cancer detection with artificial intelligence in low-resource healthcare systems
-                    </h3>
-                    <p class="text-green-700 font-semibold mb-4">International Journal of Community Medicine and Public Health</p>
-                    <a href="https://www.ijcmph.com/index.php/ijcmph/article/view/13605" target="_blank" 
-                       class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg inline-block">
-                        Read Full Paper
-                    </a>
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover-lift border-0">
+                    <div class="bg-green-50 p-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <i data-lucide="book-open" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-slate-900 leading-tight">
+                                    Advancing early breast cancer detection with artificial intelligence in low-resource healthcare systems: a narrative review
+                                </h3>
+                                <p class="text-green-700 font-semibold mt-2">
+                                    International Journal of Community Medicine and Public Health
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                            <div class="mb-4 lg:mb-0">
+                                <p class="text-slate-600 mb-2">
+                                    <strong>Volume:</strong> 12, Issue 3 • <strong>Pages:</strong> 1571-1577
+                                </p>
+                                <p class="text-sm text-slate-500">
+                                    Focus: AI applications in resource-constrained healthcare environments
+                                </p>
+                            </div>
+                            <a href="https://www.ijcmph.com/index.php/ijcmph/article/view/13605" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center">
+                                <i data-lucide="external-link" class="w-4 h-4 mr-2"></i>
+                                Read Full Paper
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                
-                <div class="bg-white rounded-lg shadow-lg p-8">
-                    <h3 class="text-xl font-bold text-slate-900 mb-4">
-                        mTOR Inhibitor Use and Outcomes of COVID-19 in Patients with Kidney Transplantation: a Meta-analysis
-                    </h3>
-                    <p class="text-blue-700 font-semibold mb-4">Bioinformation Journal</p>
-                    <a href="https://www.bioinformation.net/021/973206300211447.pdf" target="_blank" 
-                       class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg inline-block">
-                        Download PDF
-                    </a>
+
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden hover-lift border-0">
+                    <div class="bg-blue-50 p-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <i data-lucide="award" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-slate-900 leading-tight">
+                                    mTOR Inhibitor Use and Outcomes of COVID-19 in Patients with Kidney Transplantation: a Meta-analysis
+                                </h3>
+                                <p class="text-blue-700 font-semibold mt-2">
+                                    Bioinformation Journal
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                            <div class="mb-4 lg:mb-0">
+                                <p class="text-slate-600 mb-2">
+                                    <strong>Publication ID:</strong> bioinfo--2025-0036
+                                </p>
+                                <p class="text-sm text-slate-500">
+                                    Focus: COVID-19 outcomes in immunocompromised patients
+                                </p>
+                            </div>
+                            <a href="https://www.bioinformation.net/021/973206300211447.pdf" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center">
+                                <i data-lucide="external-link" class="w-4 h-4 mr-2"></i>
+                                Download PDF
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="py-20 px-6 bg-slate-50">
+    <!-- Enhanced Contact -->
+    <section id="contact" class="py-20 px-6 bg-white">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold text-slate-900 mb-16 text-center">Let's Connect</h2>
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                    Let's Connect
+                </h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+                <p class="text-lg text-slate-600 mt-6 max-w-2xl mx-auto">
+                    Ready to discuss healthcare innovation, AI applications, or potential collaborations? 
+                    I'd love to hear from you.
+                </p>
+            </div>
             
-            <div class="bg-white rounded-lg shadow-lg p-8 max-w-2xl mx-auto">
-                <div class="space-y-6">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                            <i data-lucide="map-pin" class="w-5 h-5 text-blue-600"></i>
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="bg-white rounded-lg shadow-lg p-8 hover-lift border-0">
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-slate-900">Location</p>
+                                <p class="text-slate-600">Bangalore, India 560085</p>
+                            </div>
                         </div>
-                        <div>
-                            <p class="font-medium text-slate-900">Location</p>
-                            <p class="text-slate-600">Bangalore, India 560085</p>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="phone" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-slate-900">Phone</p>
+                                <a href="tel:+919845915595" class="text-slate-600 hover:text-green-600 transition-colors">
+                                    +91 98459 15595
+                                </a>
+                            </div>
                         </div>
-                    </div>
-                    
-                    <div class="flex items-center space-x-4">
-                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                            <i data-lucide="phone" class="w-5 h-5 text-green-600"></i>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="mail" class="w-5 h-5 text-red-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-slate-900">Email</p>
+                                <a href="mailto:iashwinhg19@gmail.com" class="text-slate-600 hover:text-red-600 transition-colors">
+                                    iashwinhg19@gmail.com
+                                </a>
+                            </div>
                         </div>
-                        <div>
-                            <p class="font-medium text-slate-900">Phone</p>
-                            <a href="tel:+919845915595" class="text-slate-600 hover:text-green-600">+91 98459 15595</a>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-center space-x-4">
-                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
-                            <i data-lucide="mail" class="w-5 h-5 text-red-600"></i>
-                        </div>
-                        <div>
-                            <p class="font-medium text-slate-900">Email</p>
-                            <a href="mailto:iashwinhg19@gmail.com" class="text-slate-600 hover:text-red-600">iashwinhg19@gmail.com</a>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-center space-x-4">
-                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                            <i data-lucide="linkedin" class="w-5 h-5 text-blue-600"></i>
-                        </div>
-                        <div>
-                            <p class="font-medium text-slate-900">LinkedIn</p>
-                            <a href="https://linkedin.com/in/iashwinhg/" target="_blank" class="text-slate-600 hover:text-blue-600">linkedin.com/in/iashwinhg/</a>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="linkedin" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-slate-900">LinkedIn</p>
+                                <a href="https://linkedin.com/in/iashwinhg/" target="_blank" class="text-slate-600 hover:text-blue-600 transition-colors">
+                                    linkedin.com/in/iashwinhg/
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
                 
-                <div class="flex flex-col sm:flex-row gap-4 mt-8">
-                    <a href="mailto:iashwinhg19@gmail.com" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg text-center flex-1">
-                        Send Email
-                    </a>
-                    <a href="https://linkedin.com/in/iashwinhg/" target="_blank" class="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-6 py-3 rounded-lg text-center flex-1">
-                        Connect on LinkedIn
-                    </a>
+                <div class="bg-white rounded-lg shadow-lg p-8 hover-lift border-0">
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-6">Areas of Interest</h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                            <span class="text-slate-700">Healthcare Technology & Innovation</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                            <span class="text-slate-700">AI in Clinical Practice</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                            <span class="text-slate-700">Healthcare Process Automation</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                            <span class="text-slate-700">Medical Research Collaboration</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                            <span class="text-slate-700">HealthTech Career Opportunities</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="mailto:iashwinhg19@gmail.com" class="bg-blue-600 hover:bg-blue-700 text-white flex-1 px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2"></i>
+                            Send Email
+                        </a>
+                        <a href="https://linkedin.com/in/iashwinhg/" target="_blank" class="flex-1 border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center">
+                            <i data-lucide="linkedin" class="w-4 h-4 mr-2"></i>
+                            Connect on LinkedIn
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="py-12 px-6 border-t bg-white">
+    <!-- Enhanced Footer -->
+    <footer class="py-12 px-6 border-t bg-slate-50">
         <div class="max-w-6xl mx-auto text-center">
-            <p class="text-slate-600 mb-4">Dr. Ashwin HG - Junior Doctor & Healthcare Innovation Enthusiast</p>
-            <p class="text-sm text-slate-500">© 2025 Dr. Ashwin HG. All rights reserved.</p>
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center shadow-lg">
+                    <i data-lucide="stethoscope" class="h-4 w-4 text-white"></i>
+                </div>
+                <span class="font-semibold text-slate-900">Dr. Ashwin HG</span>
+            </div>
+            <p class="text-slate-600 mb-4">
+                Junior Doctor & Healthcare Innovation Enthusiast
+            </p>
+            <p class="text-sm text-slate-500">
+                © 2025 Dr. Ashwin HG. All rights reserved. • Built with passion for healthcare innovation.
+            </p>
         </div>
     </footer>
 
+    <!-- Enhanced Back to Top Button -->
+    <button id="back-to-top" class="back-to-top w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
     <script>
+        // Initialize Lucide icons
         lucide.createIcons();
+
+        // Badge rotation functionality
+        const badges = ['badge-1', 'badge-2', 'badge-3', 'badge-4', 'badge-5'];
+        let currentBadgeIndex = 0;
+
+        function rotateBadges() {
+            // Hide current badge
+            document.getElementById(badges[currentBadgeIndex]).classList.add('opacity-0', 'scale-95');
+            document.getElementById(badges[currentBadgeIndex]).classList.remove('opacity-100', 'scale-100');
+            
+            // Move to next badge
+            currentBadgeIndex = (currentBadgeIndex + 1) % badges.length;
+            
+            // Show next badge
+            setTimeout(() => {
+                document.getElementById(badges[currentBadgeIndex]).classList.remove('opacity-0', 'scale-95');
+                document.getElementById(badges[currentBadgeIndex]).classList.add('opacity-100', 'scale-100');
+            }, 250);
+        }
+
+        // Start badge rotation
+        setInterval(rotateBadges, 3000);
+
+        // Back to top functionality
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+        });
+
+        mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileMenu.classList.remove('open');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
     </script>
 </body>
 </html>
